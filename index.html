@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIXSTARS | Official Site</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #000; color: white; overflow-x: hidden; }
+        
+        section { min-height: 100vh; width: 100%; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 100px 20px; }
+
+        /* Navigation */
+        nav { position: fixed; top: 0; width: 100%; z-index: 100; display: flex; justify-content: center; gap: 40px; padding: 30px; background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent); }
+        nav a { color: white; text-decoration: none; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; transition: 0.3s; }
+        nav a:hover { color: #ff0000; }
+
+        /* Home */
+        #home { background: url('SixStarsLogo.png') center/cover no-repeat; }
+        .siren-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, rgba(255,0,0,0.15) 0%, rgba(0,0,255,0.1) 50%, transparent 80%); animation: policeFlicker 3s infinite; pointer-events: none; }
+
+        /* People Section */
+        #people { display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #000; }
+        .people-right { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .name-list { list-style: none; font-size: 3rem; font-weight: 800; text-transform: uppercase; text-align: center; }
+        .name-list li { transition: 0.3s; cursor: pointer; margin-bottom: 10px; }
+        .name-list li:hover { color: #ff0000; padding-left: 10px; }
+
+        /* Trailers Section */
+        #trailers video { width: 100%; max-width: 900px; border: 2px solid #ff0000; background: #000; }
+
+        /* Downloads Section */
+        .discord-link { color: #ff0000; text-decoration: none; font-weight: bold; }
+        .discord-link:hover { text-decoration: underline; }
+
+        /* Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+        .modal-content { background: #111; padding: 40px; border: 2px solid #ff0000; max-width: 800px; display: flex; gap: 30px; position: relative; }
+        .close-btn { position: absolute; top: 10px; right: 20px; font-size: 2rem; cursor: pointer; color: white; }
+        .modal-img { flex: 1; max-width: 300px; object-fit: cover; border: 1px solid #333; }
+
+        @media (max-width: 768px) {
+            .name-list { font-size: 2rem; }
+            .modal-content { flex-direction: column; }
+        }
+        @keyframes policeFlicker { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.6; } 25%, 75% { opacity: 0.4; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#people">People</a>
+        <a href="#trailers">Trailers</a>
+        <a href="#downloads">Downloads</a>
+    </nav>
+
+    <div id="profileModal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <img id="modal-img" src="" class="modal-img" alt="Profile">
+            <div class="modal-text">
+                <h2 id="modal-name" style="color: #ff0000; margin-bottom: 20px;"></h2>
+                <p id="modal-desc"></p>
+            </div>
+        </div>
+    </div>
+
+    <section id="home">
+        <div class="siren-overlay"></div>
+    </section>
+
+    <section id="people">
+        <div class="people-right">
+            <ul class="name-list">
+                <li onclick="openModal('CALEB', 'Caleb is a rich, confident mogger...', 'calebtuff.png')">CALEB</li>
+                <li onclick="openModal('TYQUAN', 'Tyquan grew up surrounded by violence, betrayal, and fast money. Quiet but fearless, he became known for being deadly accurate with guns and never folding under pressure. The only thing keeping him grounded was a girl named Nyny, the person he loved more than anything. But after getting pulled into robberies and street crime trying to provide a better life for them, Tyquan slowly became trapped in the criminal world. Now he&rsquo;s a full-time outlaw &mdash; loyal to Nyny, feared by his enemies, and willing to do whatever it takes to survive', 'dangvax.png')">TYQUAN</li>
+                <li onclick="openModal('NYNY', 'NyNy grew up loving luxury, attention, and living fast. Known for her beauty and attitude, she was always chasing designer clothes, expensive jewelry, and the perfect lifestyle. After meeting Tyquan, she got pulled deeper into the streets and became obsessed with the thrill of fast money and risky moves. Smart, manipulative, and always looking for the next score, NyNy became the perfect partner for a criminal lifestyle. Whether she&rsquo;s shopping with stolen cash or helping plan scams and &ldquo;cracking&rdquo; plays, she&rsquo;s always right beside Tyquan through everything', 'ewwnyny.png')">NYNY</li>
+                <li onclick="openModal('VERO', 'Vero grew up alone, broke, and ignored by almost everyone around him. Socially awkward and desperate for attention, he spent most of his life getting rejected, bullied, and laughed at. Over time, the constant embarrassment turned him bitter and strange, making it even harder for him to fit in or make friends. With no real support and no money, Vero started stealing just to survive &mdash; first small things, then bigger crimes. Now he drifts through the city as a lonely thief, jealous of the lives other people have and constantly trying to prove himself, even though nobody takes him seriously.', 'losorvero.png')">VERO</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="trailers">
+        <h1 style="margin-bottom: 20px;">TRAILERS</h1>
+        <video controls>
+            <source src="SixStarsTrailer.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </section>
+
+    <section id="downloads">
+        <h1 style="margin-bottom: 20px;">DOWNLOADS</h1>
+        <p style="text-align: center; max-width: 600px; line-height: 1.6;">
+            EST RELEASE DATE: 2030-01-01.<br> 
+            DONATE IN OUR DISCORD SERVER <a href="https://discord.gg/VUmyWFJc3U" class="discord-link" target="_blank">https://discord.gg/VUmyWFJc3U</a> TO GET ACCESS TO BETA RELEASES
+        </p>
+    </section>
+
+    <script>
+        function openModal(name, desc, img) {
+            document.getElementById('modal-name').innerText = name;
+            document.getElementById('modal-desc').innerText = desc;
+            document.getElementById('modal-img').src = img;
+            document.getElementById('profileModal').style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('profileModal').style.display = 'none'; }
+    </script>
+</body>
+</html>
